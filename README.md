@@ -48,7 +48,7 @@ tools that kit needs.
 
 Open Claude Code or Codex on the new computer and say:
 
-> Set up KovStudio for me — `https://github.com/<your-user>/<this-repo>`
+> Set up KovStudio for me — `https://github.com/sharkev404/KovStudio`
 
 The agent clones the repository and follows the instructions it finds in it: `CLAUDE.md` for Claude Code,
 `AGENTS.md` for Codex. At the end it tells you to open KovStudio from the Desktop shortcut.
@@ -63,7 +63,7 @@ The agent can install either of those for you, but the sign-in itself is yours t
 ### 2. Do it yourself
 
 ```powershell
-git clone https://github.com/<your-user>/<this-repo> KovStudio
+git clone https://github.com/sharkev404/KovStudio KovStudio
 cd KovStudio
 powershell -ExecutionPolicy Bypass -File setup.ps1
 ```
