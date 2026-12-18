@@ -1,62 +1,96 @@
+<div align="center">
+
+<img src="brand/logo-1024.png" alt="KovStudio" width="120" />
+
 # KovStudio
 
-A desktop app for making narrated animated videos with your own Claude or your own Codex.
+### Narrated animated videos, made by your own AI. Free. Always.
 
-You write what you want in plain words. The agent writes the script, casts it, builds the sets, times every cut
-to the narration and renders the video, while the preview beside the chat keeps up with it. The app has no AI
-of its own and no subscription: it drives the one you already pay for, and the welcome asks which.
+Tools like this are sold for **$50 and up**. KovStudio does the same job and costs nothing.<br/>
+No subscription, no account, no AI bundled in: it drives the **Claude Code** or **Codex** you already use.
 
-![Home](shots/10-home.png)
+<br/>
+
+<img src="shots/10-home.png" alt="KovStudio home" width="860" />
+
+</div>
+
+---
+
+## What it does
+
+You describe the video in plain words. Your agent does the rest:
+
+- **writes the script** and casts the voices,
+- **builds the scenes** in the visual style you picked,
+- **times every cut** to the narration, word by word,
+- **renders the video** and makes a **designed thumbnail** for it,
+
+while a live preview beside the chat keeps up with each change.
+
+<div align="center">
 
 | | |
-|---|---|
-| ![Styles](shots/12-styles.png) | ![Settings](shots/17-settings.png) |
-| Seven styles, installed from inside the app | Everything about how it works, in one page |
-| ![The editor](shots/20-editor.png) | ![A thumbnail](shots/thumbnail-example.png) |
-| A chat per video, beside the live preview | Thumbnails built in the video's own style, not grabbed from it |
+|:---:|:---:|
+| <img src="shots/20-editor.png" alt="The editor" /> | <img src="shots/12-styles.png" alt="The styles" /> |
+| **A chat per video**, beside the live preview | **Seven styles**, installed from inside the app |
+| <img src="shots/thumbnail-example.png" alt="A thumbnail" /> | <img src="shots/17-settings.png" alt="Settings" /> |
+| **Thumbnails** built in the video's own style | **Settings**: everything about how it works, in one page |
+
+</div>
 
 ---
 
-## How it works
+## The seven styles
 
-1. **You describe the video** in the chat, in plain words.
-2. **Your agent does the work.** It is the Claude Code or Codex you already have, chosen at the welcome. It
-   writes the script, casts the voices, builds the scenes in the style you picked and times every cut to the
-   narration.
-3. **The preview keeps up.** It sits beside the chat and updates as the agent works.
-4. **You render and collect.** Finished videos are copied to the folder you chose, and the app builds a
-   thumbnail in the video's own style.
+Each style is a kit in [`styles/`](styles). The app installs a kit the first time you use it, and fetches only
+what that kit needs.
 
-The app is a shell around your agent. It has no AI of its own, no account and no subscription, and nothing that
-spends your credits runs without your yes, unless you handed that action over for one project in its own panel.
+| Style | What you get | Adds |
+|---|---|---|
+| **Documentary** | Archival evidence-wall documentaries: a camera over a night-teal map, photographs pinned with red string, documents with pen circles and stamps | 140 MB |
+| **Block Story** | Vertical story shorts in a bright blocky 3D world, made in Blender | 275 MB |
+| **Realistic 3D** | Realistic 3D shorts with game-CG people who walk, gesture, blink and react | 590 MB |
+| **2D Explainer** | Glowing flat 2D explainers, every cut timed to your voice, from 30 seconds to 12 minutes | 145 MB |
+| **Story Animation** | Two named 2D styles drawn in code: a stickman "what if…" explainer and a dark inner-voice short | 80 MB |
+| **3D Cartoon** | Toon-lit 3D stories with an original flat-drawn cast and thick ink outlines | 95 MB |
+| **Paper Collage** | Paper-collage motion graphics, torn, stamped and springy | 25 MB |
 
-**Styles.** Each style is a kit in `styles/` (story animation, explainer 2D, cartoon 3D, realistic 3D, dossier
-documentary, paper collage, block story). The app installs a kit the first time you use it and fetches only the
-tools that kit needs.
+On top of those, **Style Lab** takes 1 to 5 videos of a look you like, works out how it is drawn, lit and
+animated, and rebuilds it as a style of your own.
 
-**Autonomy.** For each project, and overall, you choose what the agent may do without asking.
+Every style shares one engine (about 110 MB) and one render browser (about 200 MB), downloaded once.
 
 ---
 
-## Install it on another computer
+## Why it is different
 
-### 1. Let your agent do it
+- **Free, with nothing hidden.** No license key, no tier, no credits to buy from anyone.
+- **Your AI, not ours.** There is no bundled model. The welcome asks whether your videos are made by Claude or
+  by Codex, and the app drives that one.
+- **You stay in charge.** Nothing that spends your credits runs without your yes, unless you handed that action
+  over for one project in its own panel. You choose what the agent may do without asking, per project and
+  overall.
+- **Installs itself.** No administrator password and nothing system-wide: every tool lands in the app's own
+  folder, and only the ones your styles use.
+- **Your computers, your videos.** Finished videos are copied to the folder you choose.
 
-Open Claude Code or Codex on the new computer and say:
+---
 
-> Set up KovStudio for me — `https://github.com/sharkev404/KovStudio`
+## Install it with your agent
 
-The agent clones the repository and follows the instructions it finds in it: `CLAUDE.md` for Claude Code,
-`AGENTS.md` for Codex. At the end it tells you to open KovStudio from the Desktop shortcut.
+Open **Claude Code** or **Codex** on the computer where you want it, and say:
 
-Because the repository is **private**, the new computer has to be signed in to your GitHub first. Either:
+> **Set up KovStudio for me** — `https://github.com/sharkev404/KovStudio`
 
-- sign in once with GitHub CLI (`winget install --id GitHub.cli -e`, then `gh auth login`), or
-- let `git clone` open the browser sign-in the first time (Git for Windows: `winget install --id Git.Git -e`).
+The agent clones the repository and follows the instructions it finds in it: [`CLAUDE.md`](CLAUDE.md) for Claude
+Code, [`AGENTS.md`](AGENTS.md) for Codex. A few minutes later it tells you to open KovStudio from the Desktop
+shortcut. It needs nothing on the computer beforehand.
 
-The agent can install either of those for you, but the sign-in itself is yours to do.
+> The computer needs access to this repository. If it asks, sign in to GitHub once
+> (`winget install --id GitHub.cli -e`, then `gh auth login`).
 
-### 2. Do it yourself
+### Or do it yourself
 
 ```powershell
 git clone https://github.com/sharkev404/KovStudio KovStudio
@@ -64,26 +98,30 @@ cd KovStudio
 powershell -ExecutionPolicy Bypass -File setup.ps1
 ```
 
-It needs nothing on the computer beforehand. It finds Node.js or fetches its own copy into `.runtime\node`,
-installs Electron, checks the Electron program really unpacked (its own installer fails quietly often enough to
-be worth checking), and leaves you `KovStudio.cmd` plus a shortcut on the Desktop.
+`setup.ps1` finds Node.js or fetches its own copy, installs Electron, checks that the Electron program really
+unpacked (its own installer fails quietly often enough to be worth checking), and leaves you `KovStudio.cmd`
+plus a shortcut on the Desktop.
 
-### 3. First launch
+### First launch
 
-Open KovStudio from the Desktop shortcut. It asks four short questions: your name, **which agent makes your
-videos (Claude or Codex)**, what it may do without asking, and where finished videos go. Then Home lists what
-that computer still needs, with a button for each.
+Open KovStudio from the Desktop shortcut. It asks four short questions:
 
-The app installs ffmpeg, Node.js and uv into its own folder — no administrator password, nothing system-wide.
-Blender is fetched the same way (about 400 MB), but only when you install a style that draws with it, or from
-Settings → System, and never otherwise. If a tool is already on the computer the app uses it and never replaces
-it. A computer where the app has run before is quicker still: it copies the tools already in its own data folder
-across instead of downloading them again.
+1. your name,
+2. **which agent makes your videos: Claude or Codex**,
+3. what it may do without asking,
+4. where finished videos go.
+
+Then **Home** lists what that computer still needs, with a button for each. The app installs ffmpeg, Node.js and
+uv into its own folder. Blender (about 400 MB) is fetched the same way, but only when you install a style that
+draws with it, or from Settings → System, and never otherwise. If a tool is already on the computer the app
+uses it and never replaces it.
 
 > **Agents:** do not install ffmpeg, Blender, Python or uv yourself. The app installs what it needs from its own
 > Home page.
 
-### Updating a computer
+### Updates
+
+New versions land here. On any computer:
 
 ```powershell
 git pull
@@ -98,20 +136,19 @@ powershell -ExecutionPolicy Bypass -File setup.ps1
 
 | | |
 |---|---|
-| `electron/` | the app itself: windows, jobs, the chat with the agent, the kits' bridge |
-| `dist/` | the interface, built; `dist/kov/` is the layer that works on top of it |
-| `styles/` | the seven style kits, installed from inside the app |
-| `assets/`, `brand/` | the icons, and the drawing they are made from |
-| `tools/` | `make-icons.mjs` — rebuilds every icon from `brand/logo.svg` |
-| `shots/` | the screenshots in this README |
+| [`electron/`](electron) | the app itself: windows, jobs, the chat with the agent, the kits' bridge |
+| [`dist/`](dist) | the interface, built; `dist/kov/` is the layer that works on top of it |
+| [`styles/`](styles) | the seven style kits, installed from inside the app |
+| [`assets/`](assets), [`brand/`](brand) | the icons, and the drawing they are made from |
+| [`tools/`](tools) | `make-icons.mjs` — rebuilds every icon from `brand/logo.svg` |
+| [`shots/`](shots) | the screenshots in this page |
 | `setup.ps1` | installing it on a computer |
 | `CLAUDE.md`, `AGENTS.md` | the instructions Claude Code and Codex read to set it up |
 
-Not in the repository, on purpose: `node_modules/`, `.runtime/`, `.shots/`, `KovStudio.cmd` and `*.log`.
-`setup.ps1` makes them on each computer.
+`setup.ps1` makes `node_modules/`, `.runtime/` and `KovStudio.cmd` on each computer; they are not kept here.
 
-Your videos do **not** live here. They live in `%USERPROFILE%\KovStudio\<style>\`, one folder per style — or
-wherever you point the app in Settings → Your projects — and finished ones are copied wherever you choose.
+Your videos do **not** live in the repository. They live in `%USERPROFILE%\KovStudio\<style>\`, one folder per
+style, or wherever you point the app in Settings → Your projects.
 
 ---
 
