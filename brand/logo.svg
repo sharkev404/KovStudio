@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>KovStudio</title>
+  <defs>
+    <linearGradient id="tile" x1="0.15" y1="0" x2="0.75" y2="1">
+      <stop offset="0" stop-color="#242424"/>
+      <stop offset="0.5" stop-color="#101010"/>
+      <stop offset="1" stop-color="#030303"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Black tile -->
+  <rect width="1024" height="1024" rx="232" fill="url(#tile)"/>
+  <rect x="6" y="6" width="1012" height="1012" rx="228" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="3"/>
+
+  <!-- The K: an upright stem and a play triangle for its arms. A K that is also "play". -->
+  <g transform="translate(-16,0)" fill="#FFFFFF">
+    <rect x="238" y="256" width="128" height="512" rx="46"/>
+    <path d="M470 286 L788 512 L470 738 Z" stroke="#FFFFFF" stroke-width="58" stroke-linejoin="round"/>
+  </g>
+</svg>

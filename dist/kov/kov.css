@@ -1,0 +1,320 @@
+﻿/* KovStudio: the movement, and the panels this app adds on top of the built interface.
+   Nothing here changes a layout — it only says how things move and styles the parts we add. */
+
+/* ── movement ──────────────────────────────────────────────────────────────────────────────────────────
+   The interface was built almost without transitions, so every state change landed in one frame. These give
+   each control the same short, soft curve: colour in 160 ms, a press in 110 ms. Named selectors only, so
+   nothing that holds the video stage or a measured container ever gets a transform. */
+
+.btn,
+.icon-btn,
+.nav-item,
+.side-card,
+.seg button,
+.tab,
+.chip,
+.switch,
+.pcard,
+.scard,
+.rcard,
+.lab-card,
+.sn-card,
+.conn-row,
+.mem-row,
+.rule-card,
+.ed-panel-btn,
+.upd-btn,
+.mp-btn,
+.kov-row-act,
+.kov-choice {
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.18s ease,
+    opacity 0.16s ease,
+    transform 0.11s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+/* a press you can feel: the control gives a little, then comes back */
+.btn:active:not(:disabled),
+.icon-btn:active:not(:disabled),
+.seg button:active,
+.tab:active,
+.chip:active,
+.ed-panel-btn:active,
+.upd-btn:active,
+.kov-row-act:active {
+  transform: scale(0.965);
+}
+.nav-item:active,
+.side-card:active {
+  transform: scale(0.985);
+}
+
+/* the modules — a project, a style, a render — lift under the pointer and settle when pressed */
+.pcard,
+.scard,
+.rcard,
+.lab-card,
+.sn-card,
+.kov-choice {
+  will-change: transform;
+}
+.pcard:hover,
+.scard:hover,
+.rcard:hover,
+.lab-card:hover,
+.sn-card:hover,
+.kov-choice:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-pop);
+}
+.pcard:active,
+.scard:active,
+.rcard:active,
+.lab-card:active,
+.sn-card:active,
+.kov-choice:active {
+  transform: translateY(0) scale(0.99);
+  box-shadow: var(--shadow);
+}
+
+/* changing page should feel like arriving somewhere, not like a cut */
+.page-inner {
+  animation: kov-arrive 0.24s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+@keyframes kov-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* the bar that marks the page you are on slides into place */
+.nav-item.active::before {
+  animation: kov-mark 0.22s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+@keyframes kov-mark {
+  from {
+    opacity: 0;
+    transform: scaleY(0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── the rows this app adds to Settings ────────────────────────────────────────────────────────────── */
+
+.kov-path {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 12.5px;
+  color: var(--muted);
+  background: var(--sunken);
+  border-radius: 8px;
+  padding: 5px 9px;
+  max-width: 420px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl; /* a long path is cut at the front, where it matters least */
+  text-align: left;
+}
+
+.kov-thumb {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  margin-top: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #000;
+}
+
+.kov-note {
+  color: var(--faint);
+  font-size: 12.5px;
+  margin-top: 10px;
+}
+
+.kov-row-act {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* ── the welcome ───────────────────────────────────────────────────────────────────────────────────── */
+
+.kov-welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(14px);
+  animation: kov-fade 0.26s ease both;
+}
+@keyframes kov-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.kov-welcome-box {
+  width: min(560px, 100%);
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-pop);
+  padding: 30px 30px 24px;
+  animation: kov-rise 0.3s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+@keyframes kov-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+
+.kov-welcome-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #0b0b0c;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+  box-shadow: 0 0 0 1px #0b0b0c14, 0 6px 16px -8px #0b0b0c66;
+}
+:root[data-theme="dark"] .kov-welcome-mark {
+  box-shadow: 0 0 0 1px #ffffff1f;
+}
+.kov-welcome-mark img {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: block;
+}
+
+.kov-welcome h2 {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.kov-welcome .kov-sub {
+  color: var(--muted);
+  margin: 8px 0 22px;
+  line-height: 1.5;
+}
+
+/* one project's own settings: the same box, wider, because its rows carry three choices each */
+.kov-sheet {
+  width: min(760px, 100%);
+}
+.kov-sheet .section-title {
+  margin: 20px 0 10px;
+}
+.kov-sheet .section-title:first-child {
+  margin-top: 4px;
+}
+
+.kov-step-body {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0 -6px;
+  padding: 0 6px;
+  animation: kov-step 0.26s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+@keyframes kov-step {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+}
+
+.kov-choice {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 14px;
+  cursor: pointer;
+  margin-bottom: 9px;
+}
+.kov-choice .kov-k {
+  font-weight: 600;
+}
+.kov-choice .kov-d {
+  color: var(--muted);
+  font-size: 12.5px;
+  margin-top: 3px;
+  line-height: 1.45;
+}
+.kov-choice .kov-tick {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  flex: none;
+  margin-top: 2px;
+  display: grid;
+  place-items: center;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+.kov-choice.on {
+  border-color: var(--text);
+  box-shadow: 0 0 0 1px var(--text);
+}
+.kov-choice.on .kov-tick {
+  border-color: var(--text);
+  background: var(--text);
+}
+.kov-choice.on .kov-tick::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--panel);
+}
+
+.kov-welcome-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  flex: none;
+}
+.kov-dots {
+  display: flex;
+  gap: 5px;
+  margin-right: auto;
+}
+.kov-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  transition: background-color 0.2s ease, width 0.2s ease;
+}
+.kov-dots i.on {
+  background: var(--text);
+  width: 16px;
+  border-radius: 3px;
+}

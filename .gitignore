@@ -1,0 +1,16 @@
+# What setup.ps1 fetches or makes: never carried from one computer to another.
+node_modules/
+.runtime/
+KovStudio.cmd
+
+# What a run leaves behind
+.shots/
+.run-out.log
+.run-err.log
+*.log
+
+# Windows and editors
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

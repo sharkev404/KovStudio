@@ -1,0 +1,19 @@
+{
+  "name": "kovstudio",
+  "productName": "KovStudio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Make narrated animated videos with your own Claude or Codex.",
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:devtools": "electron . --kov-devtools"
+  },
+  "devDependencies": {
+    "electron": "^34.2.0"
+  },
+  "allowScripts": {
+    "electron@34.5.8": true
+  }
+}

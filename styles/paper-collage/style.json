@@ -1,0 +1,48 @@
+{
+  "contract": 1,
+  "id": "paper-collage",
+  "name": "Vox-style Motion Graphics with Claude",
+  "kit": "Paper Collage Motion Kit",
+  "tagline": "Paper-collage explainer graphics, torn, stamped and springy",
+  "description": "Off-white grid paper with print grain, black-and-white halftone cut-outs with a white paper edge, one red accent and a yellow highlighter. Condensed caps, serif italics and typewriter labels rise on the beat, torn sheets of paper carry each scene in, and every sound effect is designed in code.",
+  "format": "Square, vertical or 16:9 · 60 fps · 6 to 30 seconds",
+  "engine": "HyperFrames",
+  "noun": "graphic",
+  "materials": {
+    "pictures": "This style uses picture elements in its videos along with motion: black-and-white cut-outs of the things in the story (objects, people, places), set on paper. A picture can be drawn in code, taken from the kit's library, sent by the person in the chat, or made with a connector.",
+    "voice": "A video can have a voice-over and is then timed to it: the person's own recording, or one made with a connector. With no voice, the lines show as text on screen."
+  },
+  "folder": "Vox-style Motion",
+  "kitFile": "kit.md",
+  "thumbnail": "thumbnail.webp",
+  "bridge": "tools/studio.mjs",
+  "requires": ["node", "ffmpeg", "uv"],
+  "kinds": [
+    { "id": "square", "label": "Square, 1:1", "description": "1080 × 1080 for feeds and posts", "width": 1080, "height": 1080 },
+    { "id": "vertical", "label": "Vertical, 9:16", "description": "1080 × 1920 for Shorts, Reels and TikTok", "width": 1080, "height": 1920 },
+    { "id": "horizontal", "label": "Horizontal, 16:9", "description": "1920 × 1080 for YouTube and explainers", "width": 1920, "height": 1080 }
+  ],
+  "facts": [
+    { "label": "Picture", "value": "1080 × 1080, 1080 × 1920 or 1920 × 1080" },
+    { "label": "Frame rate", "value": "60 fps" },
+    { "label": "Length", "value": "6 to 30 seconds" },
+    { "label": "Voice", "value": "Optional: your own recording" },
+    { "label": "Images", "value": "Drawn in code, or your own cut-outs and photos" },
+    { "label": "Sound", "value": "28 effects designed in code" },
+    { "label": "Extras on request", "value": "Transparent overlay (.mov, .webm) or GIF" },
+    { "label": "Made with", "value": "Code, drawn by Claude" }
+  ],
+  "includes": ["A 9.6-second demo graphic (Paper / Collage)"],
+  "setup": { "sizeMb": 450, "minutes": "3 to 8" },
+  "steps": [
+    { "id": "unpack", "label": "Unpacking the kit" },
+    { "id": "packages", "label": "Installing the engine (HyperFrames, React, three free fonts)" },
+    { "id": "build", "label": "Making the paper textures and sound effects, getting the render browser" },
+    { "id": "check", "label": "Final check" }
+  ],
+  "prompts": [
+    "Make a 6-second square motion graphic: \"Coffee was once banned in five countries\", with a stamp on BANNED.",
+    "Here's my voice-over. Animate it as a vertical clip for Shorts, and show me the stills first.",
+    "Write a 25-second script about why bridges have expansion joints, then build it as a 16:9 graphic."
+  ]
+}

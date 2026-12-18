@@ -1,0 +1,50 @@
+{
+  "contract": 1,
+  "id": "cartoon-3d",
+  "name": "3D Cartoon Animation Toolkit (Claude Code)",
+  "kit": "3D Cartoon Animation Toolkit",
+  "tagline": "Narrated 3D cartoon stories with an original flat-drawn cast",
+  "description": "Toon-lit 3D sets built from simple shapes, an original cast (Mika, Ravi, June, Otto) with painted faces and ink-stick limbs, thick ink outlines, glowing props, a cinematic depth of field and word-by-word captions. Every sound effect is made in code and the mix is mastered to −14 LUFS.",
+  "format": "1080 × 1920 or 1920 × 1080 · 30 fps · 30 to 60 seconds",
+  "engine": "HyperFrames",
+  "noun": "video",
+  "materials": {
+    "voice": "A video can have a voice-over: the person's own recording, or one made with a connector. With no voice, the sound is effects only."
+  },
+  "folder": "3D Cartoon",
+  "kitFile": "kit.md",
+  "thumbnail": "thumbnail.webp",
+  "bridge": "tools/studio.mjs",
+  "requires": ["node", "ffmpeg", "uv"],
+  "kinds": [
+    { "id": "short", "label": "Story short, 9:16", "description": "A 40 to 60 second narrated mini-story for Shorts, Reels and TikTok, 1080 × 1920", "width": 1080, "height": 1920 },
+    { "id": "whatif", "label": "What-if story, 16:9", "description": "A 30 to 50 second \"What if…?\" story for YouTube, 1920 × 1080", "width": 1920, "height": 1080 }
+  ],
+  "facts": [
+    { "label": "Picture", "value": "1080 × 1920 (9:16) or 1920 × 1080 (16:9)" },
+    { "label": "Frame rate", "value": "30 fps" },
+    { "label": "Length", "value": "30 to 60 seconds; What-if episodes in chapters" },
+    { "label": "Voice", "value": "Your own recording" },
+    { "label": "Captions", "value": "Word by word, timed to the voice" },
+    { "label": "Sound", "value": "Effects made in code, mastered to −14 LUFS" },
+    { "label": "3D", "value": "Three.js, drawn on your computer's GPU" },
+    { "label": "Made with", "value": "Code, built by Claude" }
+  ],
+  "includes": [
+    "Two 5-second demos (9:16 and 16:9)",
+    "Worked example: The Bank Vault Full of Cheese (9:16, 63 s)",
+    "Worked example: What If You Stopped Feeling Pain? (16:9, 50 s)"
+  ],
+  "setup": { "sizeMb": 320, "minutes": "2 to 5" },
+  "steps": [
+    { "id": "unpack", "label": "Unpacking the kit" },
+    { "id": "packages", "label": "Installing the engine (HyperFrames, Three.js, React, three free fonts)" },
+    { "id": "build", "label": "Building the sound effects, the render browser and the example videos" },
+    { "id": "check", "label": "Final check" }
+  ],
+  "prompts": [
+    "Give me 10 short ideas about everyday science.",
+    "Make a 60-second short about why supermarkets put the milk at the back. Write the script first.",
+    "Make a 45-second What If: what if you never needed sleep?"
+  ]
+}

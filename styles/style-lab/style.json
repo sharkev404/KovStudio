@@ -1,0 +1,83 @@
+{
+  "contract": 1,
+  "id": "style-lab",
+  "lab": true,
+  "name": "Reverse Engineer Any Style",
+  "kit": "Style Lab Kit",
+  "tagline": "Turn a few videos of a style you like into a style of your own",
+  "description": "Give it 1 to 5 videos of an animation style. Your AI looks at how the style is drawn, lit and animated, and rebuilds it in code. Then you choose how to see it: a short montage of the AI's own in that style, or part of the original video copied scene by scene and shown next to it. You say what to change, and once you approve, the style is saved for you to make videos with, change later and share.",
+  "format": "Takes its size and frame rate from your videos",
+  "engine": "HyperFrames",
+  "noun": "video",
+  "folder": "Reverse Engineering",
+  "kitFile": "kit.md",
+  "bridge": "tools/studio.mjs",
+  "requires": [
+    "node",
+    "ffmpeg",
+    "uv"
+  ],
+  "kinds": [
+    {
+      "id": "style",
+      "label": "Reverse-engineer a style",
+      "description": "From 1 to 5 reference videos to a new style kit",
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "facts": [
+    {
+      "label": "You give",
+      "value": "1 to 5 videos of one style, up to 20 minutes in all"
+    },
+    {
+      "label": "You get",
+      "value": "A new style under Styles › My styles"
+    },
+    {
+      "label": "Steps",
+      "value": "Four; you choose a montage or scene by scene, and approve the result"
+    },
+    {
+      "label": "Your videos",
+      "value": "Looked at on your computer; never packed into a style"
+    },
+    {
+      "label": "Made with",
+      "value": "HyperFrames and free tools only"
+    }
+  ],
+  "includes": [
+    "The starting point for a new style",
+    "A short guide your AI works from",
+    "The check every finished style passes"
+  ],
+  "setup": {
+    "sizeMb": 350,
+    "minutes": "2 to 5"
+  },
+  "steps": [
+    {
+      "id": "unpack",
+      "label": "Unpacking the lab"
+    },
+    {
+      "id": "packages",
+      "label": "Installing the render engine (HyperFrames)"
+    },
+    {
+      "id": "build",
+      "label": "Preparing the lab"
+    },
+    {
+      "id": "check",
+      "label": "Final check"
+    }
+  ],
+  "prompts": [
+    "Start: look at my videos, build the style, copy 20 seconds of one with it, and show me your best version next to mine.",
+    "What would differ from my videos, and why?",
+    "Make the light warmer and the movement smoother, then show me again."
+  ]
+}

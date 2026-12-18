@@ -1,0 +1,49 @@
+{
+  "contract": 1,
+  "id": "story-animation",
+  "name": "Story Animation System (Claude Code)",
+  "kit": "Story Animation Kit",
+  "tagline": "Animated story videos in two named 2D styles, drawn in code",
+  "description": "Two styles in one kit. Stickman Explainer: a narrated \"what if…\" explainer with flat vector figures, a hoodie hero with rim light, a 2:1 letterbox, a cut on every sentence and a gold title card. Inner Voice Short: a dark, quiet short told in captions, with a cream character in moonlit rooms and a red-glowing shadow that whispers in red words.",
+  "format": "1920 × 1080 · 24 or 30 fps · 20 to 60 seconds",
+  "engine": "HyperFrames",
+  "noun": "video",
+  "materials": {
+    "voice": "Stickman Explainer is narrated: the person's own recording, or a voice made with a connector. Inner Voice Short has no voice, only captions."
+  },
+  "folder": "Story Animation",
+  "kitFile": "kit.md",
+  "thumbnail": "thumbnail.webp",
+  "bridge": "tools/studio.mjs",
+  "requires": ["node", "ffmpeg", "uv"],
+  "kinds": [
+    { "id": "stickman", "label": "Stickman Explainer, 16:9", "description": "A narrated \"what if…\" explainer: flat figures, quick cuts, data scenes, a gold title card (24 fps)", "width": 1920, "height": 1080 },
+    { "id": "inner-voice", "label": "Inner Voice Short, 16:9", "description": "A dark, quiet short told in captions, with a red-glowing inner-voice shadow and a DAY counter (30 fps)", "width": 1920, "height": 1080 }
+  ],
+  "facts": [
+    { "label": "Picture", "value": "1920 × 1080" },
+    { "label": "Frame rate", "value": "24 fps (Stickman Explainer) · 30 fps (Inner Voice Short)" },
+    { "label": "Length", "value": "20 to 60 seconds" },
+    { "label": "Voice", "value": "Your own recording (Stickman Explainer); captions only (Inner Voice Short)" },
+    { "label": "Sound", "value": "Effects made in code, mastered to −14 LUFS" },
+    { "label": "Music", "value": "Original, composed in code when you ask" },
+    { "label": "Made with", "value": "Code, drawn by Claude" }
+  ],
+  "includes": [
+    "A 5-second demo of each style",
+    "Worked example: What If You Could Fly? (Stickman Explainer, 37.5 s)",
+    "Worked example: First Chord (Inner Voice Short, 20 s)"
+  ],
+  "setup": { "sizeMb": 300, "minutes": "2 to 5" },
+  "steps": [
+    { "id": "unpack", "label": "Unpacking the kit" },
+    { "id": "packages", "label": "Installing the engine (HyperFrames, esbuild, two free fonts)" },
+    { "id": "build", "label": "Building the sound effects and getting the render browser" },
+    { "id": "check", "label": "Final check" }
+  ],
+  "prompts": [
+    "Make a 40-second Stickman Explainer: \"What if you never needed sleep?\" Write the script first.",
+    "Make a 20-second Inner Voice Short about someone who keeps skipping their morning run.",
+    "Here's my voice-over. Animate it as a Stickman Explainer and show me the stills before rendering."
+  ]
+}

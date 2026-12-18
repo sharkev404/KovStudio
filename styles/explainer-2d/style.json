@@ -1,0 +1,97 @@
+{
+  "contract": 1,
+  "id": "explainer-2d",
+  "name": "Kurzgesagt-style 2D Explainer Animation Toolkit",
+  "kit": "2D Explainer Animation Toolkit",
+  "tagline": "Glowing flat 2D explainers, every cut timed to your voice",
+  "description": "Flat cel-shaded scenes with rim light and no outlines on deep indigo grounds, glowing accents and a red-hoodie hero. Label pills, callouts and a title that pops in word by word, with every cut, label and sound landing on a word of your narration. Music and effects are composed in code.",
+  "format": "1920 × 1080 or 1080 × 1920 · 60 fps · 30 seconds to 12 minutes",
+  "engine": "HyperFrames",
+  "noun": "video",
+  "materials": {
+    "voice": "Narrated and timed to the voice: the person's own take, or one made with a connector. It can also have no narrator."
+  },
+  "folder": "2D Explainer",
+  "kitFile": "kit.md",
+  "thumbnail": "thumbnail.webp",
+  "bridge": "tools/studio.mjs",
+  "check": "node tools/look.mjs {film}",
+  "requires": [
+    "node",
+    "ffmpeg",
+    "uv"
+  ],
+  "kinds": [
+    {
+      "id": "wide",
+      "label": "Explainer, 16:9",
+      "description": "1920 × 1080, 60 fps, for YouTube: under 2 minutes, or 2 to 12 minutes in chapters",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "tall",
+      "label": "Short, 9:16",
+      "description": "1080 × 1920, 60 fps, 30 to 60 seconds for Shorts, Reels and TikTok",
+      "width": 1080,
+      "height": 1920
+    }
+  ],
+  "facts": [
+    {
+      "label": "Picture",
+      "value": "1920 × 1080 or 1080 × 1920"
+    },
+    {
+      "label": "Frame rate",
+      "value": "60 fps"
+    },
+    {
+      "label": "Length",
+      "value": "30-second shorts to 12-minute explainers"
+    },
+    {
+      "label": "Voice",
+      "value": "Your own recording"
+    },
+    {
+      "label": "Sound",
+      "value": "Music and effects composed in code, mixed to −14 LUFS"
+    },
+    {
+      "label": "Art",
+      "value": "Drawn in code: no image files, no AI images"
+    }
+  ],
+  "includes": [
+    "Two 5-second demos (16:9 and 9:16)",
+    "The worked example: Where the Needle Stops (40 s)"
+  ],
+  "setup": {
+    "sizeMb": 1200,
+    "minutes": "5 to 15"
+  },
+  "steps": [
+    {
+      "id": "unpack",
+      "label": "Unpacking the kit"
+    },
+    {
+      "id": "packages",
+      "label": "Installing the engine (HyperFrames and the Figtree font)"
+    },
+    {
+      "id": "build",
+      "label": "Downloading the render browser and the speech model, making the example videos' sound"
+    },
+    {
+      "id": "check",
+      "label": "Final check"
+    }
+  ],
+  "prompts": [
+    "Give me 5 ideas for a 40-second explainer about the human body.",
+    "Make a 45-second 9:16 short about why your ears pop on a plane. Write the script first.",
+    "Here's my recording of the approved script. Animate it and show me the stills before rendering."
+  ]
+}

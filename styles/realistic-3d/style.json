@@ -1,0 +1,107 @@
+{
+  "contract": 1,
+  "id": "realistic-3d",
+  "name": "Jack D-Style 3D Animation Toolkit",
+  "kit": "Realistic 3D Animation Toolkit",
+  "tagline": "Narrated realistic 3D shorts with real-looking people",
+  "description": "Realistic 3D shorts with game-CG people who walk, gesture, blink and react, skin and studio materials you could touch, and macro journeys inside the body or the world. Film-style motion blur, depth of field and light, captions that follow your voice word by word, and sound designed in code.",
+  "format": "1080 × 1920 (or 1920 × 1080) · 60 fps · 30 to 60 seconds",
+  "engine": "HyperFrames",
+  "noun": "film",
+  "materials": {
+    "pictures": "People and places are built in code. Photo plates (real backgrounds) are optional: the person can send them in the chat, or a connector can make them; without them the kit uses its own stand-ins.",
+    "voice": "Narrated and timed to the voice: the person's own recording, or one made with a connector. It can also have no narrator."
+  },
+  "folder": "Jack D-Style 3D",
+  "kitFile": "kit.md",
+  "thumbnail": "thumbnail.webp",
+  "bridge": "tools/studio.mjs",
+  "requires": [
+    "node",
+    "ffmpeg",
+    "uv",
+    "blender"
+  ],
+  "kinds": [
+    {
+      "id": "vertical",
+      "label": "Short, 9:16",
+      "description": "Vertical 1080 × 1920 for Shorts, Reels and TikTok",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "id": "wide",
+      "label": "Film, 16:9",
+      "description": "Widescreen 1920 × 1080 for YouTube",
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "facts": [
+    {
+      "label": "Picture",
+      "value": "1080 × 1920 or 1920 × 1080"
+    },
+    {
+      "label": "Frame rate",
+      "value": "60 fps"
+    },
+    {
+      "label": "Length",
+      "value": "30 to 60 seconds"
+    },
+    {
+      "label": "Voice",
+      "value": "Your own recording"
+    },
+    {
+      "label": "People",
+      "value": "MakeHuman bodies (CC0), built on your computer in Blender"
+    },
+    {
+      "label": "Look",
+      "value": "Motion blur, depth of field, bloom, filmic grade"
+    },
+    {
+      "label": "Sound",
+      "value": "Designed in code, mastered to −14 LUFS"
+    },
+    {
+      "label": "Made with",
+      "value": "Three.js, drawn by Claude"
+    }
+  ],
+  "includes": [
+    "The worked example: How Stitches Work (40 s)",
+    "The worked example: Time Stop (49 s)",
+    "Five ready-built people: hero, skater, walker, elder, runner"
+  ],
+  "setup": {
+    "sizeMb": 950,
+    "minutes": "3 to 10"
+  },
+  "steps": [
+    {
+      "id": "unpack",
+      "label": "Unpacking the kit"
+    },
+    {
+      "id": "packages",
+      "label": "Installing the engine (HyperFrames, React, the caption font)"
+    },
+    {
+      "id": "build",
+      "label": "Building the people in Blender, the sounds and the example films"
+    },
+    {
+      "id": "check",
+      "label": "Final check"
+    }
+  ],
+  "prompts": [
+    "Give me 5 ideas for a 40-second short about the human body.",
+    "Make a 45-second short: what if you could breathe underwater? Write the script first.",
+    "Make a new character, a woman in her sixties in a lab coat, and show me a still of her."
+  ]
+}

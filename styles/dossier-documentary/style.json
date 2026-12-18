@@ -1,0 +1,99 @@
+{
+  "contract": 1,
+  "id": "dossier-documentary",
+  "name": "AI Documentary Animation Kit",
+  "kit": "Dossier Documentary Kit",
+  "tagline": "Archival evidence-wall documentaries, timed to your voice",
+  "description": "A camera travels over a night-teal map of the real places. Real archive photographs pinned with red string, documents with pen circles and stamps, big serif years, typed statements, a live diagram of how something works, and an ending where particles form an image.",
+  "format": "1920 × 1080 · 60 fps · 40 to 60 seconds",
+  "engine": "HyperFrames",
+  "noun": "film",
+  "materials": {
+    "pictures": "This style is built from real archive photographs, which you find and download yourself from Wikimedia Commons. The person can also send their own photos in the chat. Never generate a real person's face.",
+    "voice": "The film is narrated and timed to the voice: the person's own recording, or one made with a connector."
+  },
+  "folder": "Documentary",
+  "kitFile": "kit.md",
+  "thumbnail": "thumbnail.webp",
+  "bridge": "tools/studio.mjs",
+  "requires": [
+    "node",
+    "ffmpeg",
+    "uv",
+    "curl"
+  ],
+  "kinds": [
+    {
+      "id": "wide",
+      "label": "Documentary, 16:9",
+      "description": "1920 × 1080 with a 2.39:1 letterbox, 60 fps",
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "facts": [
+    {
+      "label": "Picture",
+      "value": "1920 × 1080, 2.39:1 letterbox"
+    },
+    {
+      "label": "Frame rate",
+      "value": "60 fps"
+    },
+    {
+      "label": "Length",
+      "value": "40 to 60 seconds"
+    },
+    {
+      "label": "Voice",
+      "value": "Your own recording"
+    },
+    {
+      "label": "Photographs",
+      "value": "Real, from Wikimedia Commons, credited"
+    },
+    {
+      "label": "Maps",
+      "value": "Natural Earth (public domain)"
+    },
+    {
+      "label": "Sound",
+      "value": "86 matched effects (CC0)"
+    },
+    {
+      "label": "Made with",
+      "value": "Code, drawn by Claude"
+    }
+  ],
+  "includes": [
+    "A 12-second starter film",
+    "The worked example: Enigma (50 s)"
+  ],
+  "setup": {
+    "sizeMb": 450,
+    "minutes": "5 to 10"
+  },
+  "steps": [
+    {
+      "id": "unpack",
+      "label": "Unpacking the kit"
+    },
+    {
+      "id": "packages",
+      "label": "Installing the engine (HyperFrames, React, five free fonts)"
+    },
+    {
+      "id": "build",
+      "label": "Building fonts, textures, maps, sounds and the example films"
+    },
+    {
+      "id": "check",
+      "label": "Final check"
+    }
+  ],
+  "prompts": [
+    "Give me 5 ideas for a 60-second history documentary.",
+    "Make a documentary about how the first transatlantic telegraph cable was laid. Write the script first.",
+    "Here's my script. Find the photos, build it, and show me the stills before rendering."
+  ]
+}

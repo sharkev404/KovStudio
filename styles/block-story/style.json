@@ -1,0 +1,51 @@
+{
+  "contract": 1,
+  "id": "block-story",
+  "name": "3D Roblox Animation Kit",
+  "kit": "Block Story Animation Kit",
+  "tagline": "Narrated 3D story shorts with blocky characters, made in Blender",
+  "description": "Vertical story shorts in a bright blocky 3D world: a kid narrator, one impossible rule, a new picture every second. Characters with cloth textures and drawn faces, sets built from simple shapes, signs and floating 3D words on the spoken word, soft light and focus blur, one-word captions, a music bed and sound effects made in code.",
+  "format": "1080 × 1920 · 60 fps · 30 to 60 seconds",
+  "engine": "Blender + HyperFrames",
+  "noun": "film",
+  "materials": {
+    "voice": "Every cut sits on a spoken word, so a video in this style needs a voice-over: the person's own recording, or one take made with a connector."
+  },
+  "folder": "3D Roblox",
+  "kitFile": "kit.md",
+  "thumbnail": "thumbnail.webp",
+  "bridge": "tools/studio.mjs",
+  "requires": ["node", "ffmpeg", "uv", "blender"],
+  "kinds": [
+    {
+      "id": "vertical",
+      "label": "Story short, 9:16",
+      "description": "1080 × 1920, 60 fps, rendered in Blender, one-word captions",
+      "width": 1080,
+      "height": 1920
+    }
+  ],
+  "facts": [
+    { "label": "Picture", "value": "1080 × 1920 (9:16)" },
+    { "label": "Frame rate", "value": "60 fps" },
+    { "label": "Length", "value": "Under a minute, or longer" },
+    { "label": "Voice", "value": "Your own recording, made quick and bright by the kit" },
+    { "label": "Characters", "value": "Block characters: 13 hair and hat styles, 16 faces, 20 poses" },
+    { "label": "Sound", "value": "Music beds and 18 effects, made in code" },
+    { "label": "Rendered with", "value": "Blender (free, installed separately)" },
+    { "label": "Final render", "value": "About 1 s per frame: 30 to 60 minutes for a one-minute film" }
+  ],
+  "includes": ["A 10-second starter film", "The worked example: One Word (55 s, 51 shots)"],
+  "setup": { "sizeMb": 350, "minutes": "3 to 10" },
+  "steps": [
+    { "id": "unpack", "label": "Unpacking the kit" },
+    { "id": "packages", "label": "Installing the fonts and the preview player (HyperFrames)" },
+    { "id": "build", "label": "Making the fonts, faces and sounds, and a first test in Blender" },
+    { "id": "check", "label": "Final check" }
+  ],
+  "prompts": [
+    "Give me 5 ideas for a one-minute story short.",
+    "Make a short: in this town, everyone has to sing instead of talk. Write the script first.",
+    "Here's my script. Make the film, and show me the stills before rendering."
+  ]
+}

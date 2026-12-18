@@ -1,0 +1,51 @@
+{
+  "note": "Every style of the app, in the order they are shown, with the name each one goes by. 'released' lists the ones that can be installed; the rest show as being prepared. 'addsMb' is what a style adds on disk once the shared engine is there (measured); 'engineMb' and 'browserMb' are the engine and the render browser, shared by every style.",
+  "engineMb": 110,
+  "browserMb": 200,
+  "styles": [
+    {
+      "id": "dossier-documentary",
+      "name": "AI Documentary Animation Kit",
+      "addsMb": 140
+    },
+    {
+      "id": "block-story",
+      "name": "3D Roblox Animation Kit",
+      "addsMb": 275
+    },
+    {
+      "id": "realistic-3d",
+      "name": "Jack D-Style 3D Animation Toolkit",
+      "addsMb": 590
+    },
+    {
+      "id": "explainer-2d",
+      "name": "Kurzgesagt-style 2D Explainer Animation Toolkit",
+      "addsMb": 145
+    },
+    {
+      "id": "story-animation",
+      "name": "Story Animation System (Claude Code)",
+      "addsMb": 80
+    },
+    {
+      "id": "cartoon-3d",
+      "name": "3D Cartoon Animation Toolkit (Claude Code)",
+      "addsMb": 95
+    },
+    {
+      "id": "paper-collage",
+      "name": "Vox-style Motion Graphics with Claude",
+      "addsMb": 25
+    }
+  ],
+  "released": [
+    "dossier-documentary",
+    "block-story",
+    "realistic-3d",
+    "explainer-2d",
+    "story-animation",
+    "cartoon-3d",
+    "paper-collage"
+  ]
+}

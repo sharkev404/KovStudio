@@ -1,0 +1,115 @@
+/* KovStudio theme: black and white, high contrast.
+   Loaded after the app's own stylesheet, so it only replaces the design tokens.
+   The layout, the spacing and every component stay exactly as they were.
+
+   One thing the tokens have to get right: the page you are on is marked by a card in --panel sitting on the
+   sidebar in --side. If those two are nearly the same colour the whole interface goes flat, so they are kept
+   a clear step apart in both themes. */
+
+:root {
+  /* paper */
+  --bg: #fbfbfc;
+  --panel: #ffffff;
+  --side: #f2f2f4;
+  --sunken: #eeeef1;
+  --line: #e3e3e7;
+  --line-strong: #cdcdd3;
+
+  /* ink */
+  --text: #0b0b0c;
+  --muted: #56565d;
+  --faint: #93939c;
+  --ink: #0b0b0c;
+  --ink-text: #ffffff;
+
+  /* the accent is black: emphasis comes from contrast, not from colour */
+  --accent: #0b0b0c;
+  --accent-soft: #ededf0;
+
+  /* states stay monochrome; only a real problem gets colour */
+  --good: #0b0b0c;
+  --good-soft: #e6e6ea;
+  --warn: #44444c;
+  --warn-soft: #eaeaee;
+  --bad: #b42318;
+  --bad-soft: #fdf3f2;
+
+  --hover: #0b0b0c0a;
+  --shadow: 0 1px 0 #0b0b0c08, 0 10px 28px -22px #0b0b0c33;
+  --shadow-pop: 0 16px 44px -14px #0b0b0c3d, 0 0 0 1px #0b0b0c12;
+  --stage: #000000;
+  --radius: 12px;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b0b0c;
+  --panel: #171719;
+  --side: #0f0f11;
+  --sunken: #1f1f23;
+  --line: #272729;
+  --line-strong: #3c3c42;
+
+  --text: #f7f7f8;
+  --muted: #a0a0a9;
+  --faint: #6c6c76;
+  --ink: #f7f7f8;
+  --ink-text: #0b0b0c;
+
+  --accent: #ffffff;
+  --accent-soft: #232329;
+
+  --good: #ffffff;
+  --good-soft: #2a2a31;
+  --warn: #c9c9d1;
+  --warn-soft: #232329;
+  --bad: #f87171;
+  --bad-soft: #2a1718;
+
+  --hover: #ffffff0f;
+  --shadow: 0 1px 0 #0003, 0 10px 28px -22px #000000b3;
+  --shadow-pop: 0 16px 44px -14px #000000b3, 0 0 0 1px #ffffff14;
+  --stage: #000000;
+  color-scheme: dark;
+}
+
+/* ── details that make it ours ─────────────────────────────────────────────────────────────────────── */
+
+/* the sidebar mark sits on our own black, not the old navy */
+.brand-mark {
+  background: #0b0b0c;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px #0b0b0c14, 0 4px 10px -6px #0b0b0c59;
+}
+:root[data-theme="dark"] .brand-mark {
+  box-shadow: 0 0 0 1px #ffffff1f, 0 4px 10px -6px #000;
+}
+
+/* the page you are on also gets a bar, so it reads at a glance in a palette with no colour */
+.nav-item.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.nav-item.active {
+  font-weight: 560;
+}
+
+/* thinner rails: less furniture around the pictures */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+/* with no green left, a switch that is on reads as filled-in black (white in the dark theme) */
+.switch.on {
+  background: var(--text);
+}
+.switch.on:after {
+  background: var(--panel);
+}
