@@ -15,10 +15,6 @@ of its own and no subscription: it drives the one you already pay for, and the w
 | ![The editor](shots/20-editor.png) | ![A thumbnail](shots/thumbnail-example.png) |
 | A chat per video, beside the live preview | Thumbnails built in the video's own style, not grabbed from it |
 
-> **This repository is private and stays private.** It carries the app and the style kits it installs, so one
-> person can carry their own studio between their own computers. Nothing in it is meant to be shared, published
-> or handed to anyone else.
-
 ---
 
 ## How it works
